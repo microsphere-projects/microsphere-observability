@@ -18,6 +18,7 @@
 package io.microsphere.metrics.micrometer.instrument.binder.system.util;
 
 import io.microsphere.annotation.Nonnull;
+import io.microsphere.io.IOUtils;
 import io.microsphere.logging.Logger;
 import io.microsphere.metrics.micrometer.instrument.binder.system.constants.SystemConstants;
 import io.microsphere.util.StringUtils;
@@ -26,7 +27,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Path;
 
-import static io.microsphere.io.IOUtils.readLines;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.metrics.micrometer.instrument.binder.system.constants.SystemConstants.CGROUP_DIRECTORY_PATH_PROPERTY_NAME;
 import static io.microsphere.metrics.micrometer.instrument.binder.system.constants.SystemConstants.DEFAULT_CGROUP_DIRECTORY_PATH_PROPERTY_VALUE;
@@ -88,7 +88,7 @@ public abstract class SystemUtils {
     @Nonnull
     public static String[] readLines(Path filePath) {
         try (InputStream inputStream = newInputStream(filePath)) {
-            return readLines(inputStream);
+            return IOUtils.readLines(inputStream);
         } catch (IOException e) {
             logger.error("The file[path: '{}'] can't be read", filePath, e);
         }

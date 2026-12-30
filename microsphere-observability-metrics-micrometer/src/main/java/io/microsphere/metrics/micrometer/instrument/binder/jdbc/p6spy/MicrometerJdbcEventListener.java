@@ -17,6 +17,7 @@
 package io.microsphere.metrics.micrometer.instrument.binder.jdbc.p6spy;
 
 import com.p6spy.engine.common.Loggable;
+import com.p6spy.engine.common.P6LogQuery;
 import com.p6spy.engine.common.StatementInformation;
 import com.p6spy.engine.event.JdbcEventListener;
 import com.p6spy.engine.logging.Category;
@@ -27,7 +28,6 @@ import io.microsphere.annotation.Nullable;
 
 import java.sql.SQLException;
 
-import static com.p6spy.engine.common.P6LogQuery.logElapsed;
 import static io.micrometer.core.instrument.Counter.builder;
 import static io.micrometer.core.instrument.Gauge.builder;
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
@@ -106,7 +106,7 @@ public class MicrometerJdbcEventListener extends LoggingEventListener {
 
     @Override
     protected void logElapsed(Loggable loggable, long timeElapsedNanos, Category category, SQLException e) {
-        execute(() -> logElapsed(loggable.getConnectionInformation().getConnectionId(), timeElapsedNanos, category, loggable));
+        execute(() -> P6LogQuery.logElapsed(loggable.getConnectionInformation().getConnectionId(), timeElapsedNanos, category, loggable));
     }
 
     private void execute(Runnable runnable) {
