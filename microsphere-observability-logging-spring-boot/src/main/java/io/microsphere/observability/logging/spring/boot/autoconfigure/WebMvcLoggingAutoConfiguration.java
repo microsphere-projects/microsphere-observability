@@ -11,11 +11,11 @@ import static io.microsphere.logging.LoggerUtils.trace;
 /**
  * Web MVC Auto-Configuration
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see org.springframework.web.servlet.FrameworkServlet
  * @see org.springframework.web.servlet.DispatcherServlet
  * @see org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguration
- * @see org.springframework.boot.webmvc.autoconfigure.WebMvcAutoConfiguration
+ * @see "org.springframework.boot.webmvc.autoconfigure.WebMvcAutoConfiguration"
  * @since 1.0.0
  */
 @Configuration(proxyBeanMethods = false)

@@ -54,9 +54,9 @@ import static io.microsphere.spring.core.env.PropertySourcesUtils.getSubProperti
  * @see org.springframework.boot.actuate.autoconfigure.metrics.MetricsAutoConfiguration
  * @see org.springframework.boot.actuate.autoconfigure.metrics.CompositeMeterRegistryAutoConfiguration
  * @see org.springframework.boot.actuate.autoconfigure.metrics.export.prometheus.PrometheusMetricsExportAutoConfiguration
- * @see org.springframework.boot.micrometer.metrics.autoconfigure.MetricsAutoConfiguration
- * @see org.springframework.boot.micrometer.metrics.autoconfigure.CompositeMeterRegistryAutoConfiguration
- * @see org.springframework.boot.micrometer.metrics.autoconfigure.export.prometheus.PrometheusMetricsExportAutoConfiguration
+ * @see "org.springframework.boot.micrometer.metrics.autoconfigure.MetricsAutoConfiguration"
+ * @see "org.springframework.boot.micrometer.metrics.autoconfigure.CompositeMeterRegistryAutoConfiguration"
+ * @see "org.springframework.boot.micrometer.metrics.autoconfigure.export.prometheus.PrometheusMetricsExportAutoConfiguration"
  * @since 1.0.0
  */
 @Configuration(proxyBeanMethods = false)

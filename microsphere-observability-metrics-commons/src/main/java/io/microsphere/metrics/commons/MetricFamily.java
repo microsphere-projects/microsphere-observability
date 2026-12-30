@@ -23,8 +23,8 @@ import java.util.Set;
  * The model of Metric Family
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see io.prometheus.metrics.model.snapshots.MetricFamilyDescriptor
- * @see io.prometheus.client.Collector.MetricFamilySamples
+ * @see "io.prometheus.metrics.model.snapshots.MetricFamilyDescriptor"
+ * @see "io.prometheus.client.Collector.MetricFamilySamples"
  * @since 1.0.0
  */
 public class MetricFamily {

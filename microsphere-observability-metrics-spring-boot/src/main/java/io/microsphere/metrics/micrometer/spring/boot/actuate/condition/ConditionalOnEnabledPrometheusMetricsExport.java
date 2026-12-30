@@ -31,9 +31,9 @@ import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
- * The {@link Conditional} annotation test whether the Prometheus metrics export is enabled or not.
+ * The {@link Conditional} annotation that checks whether Prometheus metrics export is enabled or not.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ConditionalOnEnabledMetricsExport
  * @see PrometheusMetricsExportAutoConfiguration
  * @see io.micrometer.prometheusmetrics.PrometheusMeterRegistry

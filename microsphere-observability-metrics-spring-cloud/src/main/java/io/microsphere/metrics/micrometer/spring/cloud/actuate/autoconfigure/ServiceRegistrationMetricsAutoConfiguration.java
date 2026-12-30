@@ -35,8 +35,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
-;
-
 /**
  * Micrometer Auto-Configuration for Spring Cloud Service Registration metrics.
  * <p>
@@ -55,24 +53,24 @@ import org.springframework.context.annotation.Import;
  * <h3>Example Configuration</h3>
  * <pre>{@code
  * // Enable/disable metrics export
- * microsphere.metrics.micrometer.prometheus.export.enabled=true
+ * management.metrics.export.prometheus.enabled=true
  *
  * // The instance tag will be automatically set to host:port
  * }</pre>
  * <h3>Example Metrics with Instance Tag</h3>
  * <pre>{@code
- * sentinel_rt{service="user-service",instance="192.168.1.100:8080",resource="login"} 45.2
+ * sentinel_rt_milliseconds{service="user-service",instance="192.168.1.100:8080",resource="login"} 45.2
  * http_requests_total{instance="192.168.1.100:8080",method="GET",path="/api/users"} 1250
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see MeterRegistry
  * @see org.springframework.boot.actuate.autoconfigure.metrics.CompositeMeterRegistryAutoConfiguration
  * @see org.springframework.boot.actuate.autoconfigure.metrics.MetricsAutoConfiguration
  * @see org.springframework.boot.actuate.autoconfigure.metrics.export.prometheus.PrometheusMetricsExportAutoConfiguration
- * @see org.springframework.boot.micrometer.metrics.autoconfigure.MetricsAutoConfiguration
- * @see org.springframework.boot.micrometer.metrics.autoconfigure.CompositeMeterRegistryAutoConfiguration
- * @see org.springframework.boot.micrometer.metrics.autoconfigure.export.prometheus.PrometheusMetricsExportAutoConfiguration
+ * @see "org.springframework.boot.micrometer.metrics.autoconfigure.MetricsAutoConfiguration"
+ * @see "org.springframework.boot.micrometer.metrics.autoconfigure.CompositeMeterRegistryAutoConfiguration"
+ * @see "org.springframework.boot.micrometer.metrics.autoconfigure.export.prometheus.PrometheusMetricsExportAutoConfiguration"
  * @see io.microsphere.spring.cloud.client.service.registry.autoconfigure.SimpleAutoServiceRegistrationAutoConfiguration
  * @see io.microsphere.metrics.micrometer.spring.boot.actuate.autoconfigure.SentinelMetricsAutoConfiguration
  * @since 1.0.0
@@ -194,7 +192,7 @@ public class ServiceRegistrationMetricsAutoConfiguration {
          * // - Collector has commonLabel("instance", "192.168.1.100:8080")
          *
          * // Collected metrics will include:
-         * // sentinel_rt{instance="192.168.1.100:8080", resource="login"} 45.2
+         * // sentinel_rt_milliseconds{instance="192.168.1.100:8080", resource="login"} 45.2
          * }</pre>
          *
          * @return BeanPostProcessor that modifies SentinelMultiCollector beans

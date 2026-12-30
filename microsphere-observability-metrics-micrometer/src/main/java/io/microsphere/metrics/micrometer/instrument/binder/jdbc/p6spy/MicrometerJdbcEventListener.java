@@ -17,7 +17,6 @@
 package io.microsphere.metrics.micrometer.instrument.binder.jdbc.p6spy;
 
 import com.p6spy.engine.common.Loggable;
-import com.p6spy.engine.common.P6LogQuery;
 import com.p6spy.engine.common.StatementInformation;
 import com.p6spy.engine.event.JdbcEventListener;
 import com.p6spy.engine.logging.Category;
@@ -28,6 +27,7 @@ import io.microsphere.annotation.Nullable;
 
 import java.sql.SQLException;
 
+import static com.p6spy.engine.common.P6LogQuery.logElapsed;
 import static io.micrometer.core.instrument.Counter.builder;
 import static io.micrometer.core.instrument.Gauge.builder;
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
@@ -42,7 +42,7 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 /**
  * Micrometer {@link JdbcEventListener}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class MicrometerJdbcEventListener extends LoggingEventListener {
@@ -56,13 +56,13 @@ public class MicrometerJdbcEventListener extends LoggingEventListener {
     public static final String SLOW_SQL_TIME_METRIC_NAME = PREFIX + "slow-sql.time";
 
     /**
-     * The default value of slow SQL time threshold in seconds : 1 seconds
+     * The default value of the slow SQL time threshold in seconds: 1 second
      */
     public static final String DEFAULT_SLOW_SQL_TIME_THRESHOLD_PROPERTY_VALUE = "1";
 
     /**
-     * The property name of slow SQL time threshold in seconds : "microsphere.jdbc.slow-sql.time.threshold",
-     * default value : 1 seconds
+     * The property name of the slow SQL time threshold in seconds: "microsphere.jdbc.slow-sql.time.threshold",
+     * the default value is 1 second
      */
     @ConfigurationProperty(
             type = long.class,
@@ -72,7 +72,7 @@ public class MicrometerJdbcEventListener extends LoggingEventListener {
     public static final String SLOW_SQL_TIME_THRESHOLD_PROPERTY_NAME = PREFIX + "slow-sql.time.threshold";
 
     /**
-     * The default value of slow SQL time threshold in nanos : 1 seconds
+     * The default value of the slow SQL time threshold in nanoseconds: 1 second
      */
     public static final long DEFAULT_SLOW_SQL_TIME_THRESHOLD = SECONDS.toNanos(parseLong(DEFAULT_SLOW_SQL_TIME_THRESHOLD_PROPERTY_VALUE));
 
@@ -90,7 +90,7 @@ public class MicrometerJdbcEventListener extends LoggingEventListener {
     }
 
     /**
-     * Slow SQL Threshold in nanos, default value : 1 seconds
+     * Slow SQL Threshold in nanoseconds, the default value is 1 second
      */
     private long slowSQLThresholdNanos = getLong(SLOW_SQL_TIME_THRESHOLD_PROPERTY_NAME, DEFAULT_SLOW_SQL_TIME_THRESHOLD);
 
@@ -106,7 +106,7 @@ public class MicrometerJdbcEventListener extends LoggingEventListener {
 
     @Override
     protected void logElapsed(Loggable loggable, long timeElapsedNanos, Category category, SQLException e) {
-        execute(() -> P6LogQuery.logElapsed(loggable.getConnectionInformation().getConnectionId(), timeElapsedNanos, category, loggable));
+        execute(() -> logElapsed(loggable.getConnectionInformation().getConnectionId(), timeElapsedNanos, category, loggable));
     }
 
     private void execute(Runnable runnable) {
@@ -120,8 +120,8 @@ public class MicrometerJdbcEventListener extends LoggingEventListener {
      * Add Metrics
      *
      * @param statementInformation SQL Statement
-     * @param timeElapsedNanos     the elapsed time of the SQL execution in nanos
-     * @param batchCounts          the counts of batch
+     * @param timeElapsedNanos     the elapsed time of the SQL execution in nanoseconds
+     * @param batchCounts          the batch count
      * @param e                    the exception of the SQL execution
      */
     private void addMetrics(StatementInformation statementInformation, long timeElapsedNanos, int batchCounts,
@@ -134,8 +134,8 @@ public class MicrometerJdbcEventListener extends LoggingEventListener {
      * Add Metrics
      *
      * @param sql              the executed SQL
-     * @param timeElapsedNanos the elapsed time of the SQL execution in nanos
-     * @param batchCounts      the counts of batch
+     * @param timeElapsedNanos the elapsed time of the SQL execution in nanoseconds
+     * @param batchCounts      the batch count
      * @param e                the exception of the SQL execution
      */
     void addMetrics(String sql, long timeElapsedNanos, int batchCounts, @Nullable SQLException e) {

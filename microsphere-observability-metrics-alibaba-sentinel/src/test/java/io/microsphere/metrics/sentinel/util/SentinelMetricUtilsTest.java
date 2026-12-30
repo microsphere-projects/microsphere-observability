@@ -43,17 +43,18 @@ import static io.microsphere.metrics.sentinel.constants.SentinelMetricsConstants
 import static io.microsphere.metrics.sentinel.constants.SentinelMetricsConstants.RT_METRIC_NAME;
 import static io.microsphere.metrics.sentinel.constants.SentinelMetricsConstants.SUCCESS_QPS_METRIC_NAME;
 import static io.microsphere.metrics.sentinel.constants.SentinelMetricsConstants.VERSION_LABEL_NAME;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.METRIC_FAMILIES;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.METRIC_FAMILIES_SIZE;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.METRIC_NODE_TO_VALUE_FUNCTIONS;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.REQUIRED_LABEL_NAMES;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.buildMetricName;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.combineLabels;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.getContextMetricNodesMap;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.getMetricFamily;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.getMetricValue;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.getRequiredLabelValue;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.getRequiredLabels;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.METRIC_FAMILIES;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.METRIC_FAMILIES_SIZE;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.METRIC_NODE_TO_VALUE_FUNCTIONS;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.REQUIRED_LABEL_NAMES;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.buildMetricName;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.combineLabels;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.getContextMetricNodesMap;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.getMetricFamily;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.getMetricValue;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.getRequiredLabelValue;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.getRequiredLabels;
+import static java.lang.System.currentTimeMillis;
 import static java.lang.Thread.sleep;
 import static java.util.Collections.emptyMap;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -63,19 +64,19 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * {@link SentinelMetricUtitls} Test
+ * {@link SentinelMetricUtils} Test
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see SentinelMetricUtitls
+ * @see SentinelMetricUtils
  * @since 1.0.0
  */
-class SentinelMetricUtitlsTest {
+class SentinelMetricUtilsTest {
 
     String context = "test-context";
 
     String resource = "test-resource";
 
-    long timestamp = System.currentTimeMillis();
+    long timestamp = currentTimeMillis();
 
     MetricNode metricNode;
 
@@ -120,7 +121,7 @@ class SentinelMetricUtitlsTest {
 
     @Test
     void testBuildMetricName() {
-        assertEquals(RT_METRIC_NAME + "_millseconds", buildMetricName(getMetricFamily(0)));
+        assertEquals(RT_METRIC_NAME + "_milliseconds", buildMetricName(getMetricFamily(0)));
         assertEquals(CONCURRENCY_METRIC_NAME, buildMetricName(getMetricFamily(1)));
         assertEquals(SUCCESS_QPS_METRIC_NAME, buildMetricName(getMetricFamily(2)));
         assertEquals(PASS_QPS_METRIC_NAME, buildMetricName(getMetricFamily(3)));

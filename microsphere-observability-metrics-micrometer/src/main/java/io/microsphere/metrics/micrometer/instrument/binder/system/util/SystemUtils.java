@@ -18,7 +18,6 @@
 package io.microsphere.metrics.micrometer.instrument.binder.system.util;
 
 import io.microsphere.annotation.Nonnull;
-import io.microsphere.io.IOUtils;
 import io.microsphere.logging.Logger;
 import io.microsphere.metrics.micrometer.instrument.binder.system.constants.SystemConstants;
 import io.microsphere.util.StringUtils;
@@ -27,6 +26,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Path;
 
+import static io.microsphere.io.IOUtils.readLines;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.metrics.micrometer.instrument.binder.system.constants.SystemConstants.CGROUP_DIRECTORY_PATH_PROPERTY_NAME;
 import static io.microsphere.metrics.micrometer.instrument.binder.system.constants.SystemConstants.DEFAULT_CGROUP_DIRECTORY_PATH_PROPERTY_VALUE;
@@ -71,9 +71,9 @@ public abstract class SystemUtils {
     }
 
     /**
-     * Get the Metrics Collection Interval(unit : millisecond)
+     * Get the Metrics Collection Interval (unit: millisecond)
      *
-     * @return the Metrics Collection Interval(unit : millisecond)
+     * @return the Metrics Collection Interval (unit: millisecond)
      */
     public static long getMetricsCollectionInterval() {
         return parseLong(getProperty(METRICS_COLLECTION_INTERVAL_PROPERTY_NAME, DEFAULT_METRICS_COLLECTION_INTERVAL_PROPERTY_VALUE));
@@ -83,14 +83,14 @@ public abstract class SystemUtils {
      * Read the lines of file
      *
      * @param filePath the specified file path
-     * @return the String array of lines , if the file can't be read , return empty String array {@link StringUtils#EMPTY_STRING_ARRAY}
+     * @return the String array of lines; if the file can't be read, returns an empty String array {@link StringUtils#EMPTY_STRING_ARRAY}
      */
     @Nonnull
     public static String[] readLines(Path filePath) {
         try (InputStream inputStream = newInputStream(filePath)) {
-            return IOUtils.readLines(inputStream);
+            return readLines(inputStream);
         } catch (IOException e) {
-            logger.error("The file[path : '{}'] can't be read", filePath, e);
+            logger.error("The file[path: '{}'] can't be read", filePath, e);
         }
         return EMPTY_STRING_ARRAY;
     }

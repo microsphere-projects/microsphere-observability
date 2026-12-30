@@ -63,12 +63,12 @@ class PlatformMXBeanCondition extends SpringBootCondition {
         String[] interfaceClassNames = attributes.getStringArray("type");
 
         if (isEmpty(interfaceClasses) && isEmpty(interfaceClassNames)) {
-            return noMatch("The annotation attributes[type : 'value' and type : 'type'] are empty");
+            return noMatch("The annotation attributes[value and type] are empty");
         }
 
         for (Class<?> interfaceClass : interfaceClasses) {
             if (!isPlatformMXBeanAvailable(interfaceClass)) {
-                return noMatch(format("The PlatformMXBean interface class[name : '{}'] is not available", interfaceClass.getName()));
+                return noMatch(format("The PlatformMXBean interface class[name: '{}'] is not available", interfaceClass.getName()));
             }
         }
 
@@ -77,10 +77,10 @@ class PlatformMXBeanCondition extends SpringBootCondition {
         for (String interfaceClassName : interfaceClassNames) {
             Class<?> interfaceClass = resolveClass(interfaceClassName, systemClassLoader);
             if (interfaceClass == null) {
-                return noMatch(format("The PlatformMXBean interface class[name : '{}'] can't be found in the System ClassLoader", interfaceClassName));
+                return noMatch(format("The PlatformMXBean interface class[name: '{}'] can't be found in the System ClassLoader", interfaceClassName));
             }
             if (!isPlatformMXBeanAvailable(interfaceClass)) {
-                return noMatch(format("The PlatformMXBean interface class[name : '{}'] is not available", interfaceClassName));
+                return noMatch(format("The PlatformMXBean interface class[name: '{}'] is not available", interfaceClassName));
             }
         }
 

@@ -32,7 +32,7 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 /**
  * Network Statistics Metrics
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  */
 public class NetworkStatisticsMetrics extends AbstractMeterBinder {
 
@@ -174,14 +174,14 @@ public class NetworkStatisticsMetrics extends AbstractMeterBinder {
 
             for (int i = 0; i < length; i++) {
                 char c = chars[i];
-                boolean isDigit = isDigit(c);
-                if (isDigit && startIndex == -1) {
+                boolean digit = isDigit(c);
+                if (digit && startIndex == -1) {
                     startIndex = i;
                 }
                 if (isWhitespace(c)) {
                     endIndex = i;
                 }
-                if (isDigit && i == length - 1) {
+                if (digit && i == length - 1) {
                     endIndex = i + 1;
                 }
                 if (endIndex > startIndex && startIndex > -1) {
@@ -288,7 +288,6 @@ public class NetworkStatisticsMetrics extends AbstractMeterBinder {
                 this.transmitDrop = stats.transmitDrop;
             }
             logger.trace("The Stats has been updated : {}", stats);
-            return;
         }
 
         @Override

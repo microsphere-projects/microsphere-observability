@@ -29,8 +29,8 @@ import java.util.Enumeration;
 import java.util.List;
 
 import static io.microsphere.collection.ListUtils.newArrayList;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.buildMetricName;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.getMetricFamily;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.buildMetricName;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.getMetricFamily;
 import static io.microsphere.util.ArrayUtils.contains;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
