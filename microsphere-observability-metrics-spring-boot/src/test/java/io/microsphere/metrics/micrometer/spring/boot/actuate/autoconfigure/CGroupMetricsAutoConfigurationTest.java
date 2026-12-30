@@ -27,28 +27,28 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.Set;
 
-import static io.microsphere.metrics.micrometer.spring.boot.actuate.autoconfigure.CGGroupMetricsAutoConfiguration.CGROUP_METRICS_ENABLED_PROPERTY_NAME;
+import static io.microsphere.metrics.micrometer.spring.boot.actuate.autoconfigure.CGroupMetricsAutoConfiguration.CGROUP_METRICS_ENABLED_PROPERTY_NAME;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.NONE;
 
 /**
- * {@link CGGroupMetricsAutoConfiguration} Test
+ * {@link CGroupMetricsAutoConfiguration} Test
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see CGGroupMetricsAutoConfiguration
+ * @see CGroupMetricsAutoConfiguration
  * @since 1.0.0
  */
 @SpringBootTest(
         classes = {
                 SimpleMeterRegistry.class,
-                CGGroupMetricsAutoConfigurationTest.class
+                CGroupMetricsAutoConfigurationTest.class
         },
         webEnvironment = NONE,
         properties = {
                 "system.cgroup.dir=file://${user.dir}"
         }
 )
-class CGGroupMetricsAutoConfigurationTest extends AutoConfigurationTest<CGGroupMetricsAutoConfiguration> {
+class CGroupMetricsAutoConfigurationTest extends AutoConfigurationTest<CGroupMetricsAutoConfiguration> {
 
     @Test
     void testConstants() {

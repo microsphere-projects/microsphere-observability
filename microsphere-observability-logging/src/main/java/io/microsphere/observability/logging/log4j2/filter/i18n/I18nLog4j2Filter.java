@@ -1,4 +1,4 @@
-/// *
+// *
 // * Licensed to the Apache Software Foundation (ASF) under one or more
 // * contributor license agreements.  See the NOTICE file distributed with
 // * this work for additional information regarding copyright ownership.
@@ -26,7 +26,7 @@
 //import static io.microsphere.util.StringUtils.substringBetween;
 //
 ///**
-// * Log4j2 Filter based on based on <a href="https://github.com/microsphere-projects/microsphere-i18n">microsphere-i18n</a>
+// * Log4j2 Filter based on <a href="https://github.com/microsphere-projects/microsphere-i18n">microsphere-i18n</a>
 // *
 // * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
 // * @since 1.0.0

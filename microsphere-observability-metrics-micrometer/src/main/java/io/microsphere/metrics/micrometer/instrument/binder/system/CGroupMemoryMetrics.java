@@ -4,6 +4,7 @@ import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Tag;
 import io.micrometer.core.instrument.binder.jvm.JvmMemoryMetrics;
 import io.microsphere.metrics.micrometer.instrument.binder.AbstractMeterBinder;
+import io.microsphere.metrics.micrometer.instrument.binder.system.constants.SystemConstants;
 
 import java.nio.file.Path;
 import java.util.Map;
@@ -33,11 +34,11 @@ import static java.util.Collections.emptyList;
  * Supported metrics include:
  * </p>
  * <ul>
- *   <li>{@code cgroup_memory_usage_in_bytes} - Current memory usage</li>
- *   <li>{@code cgroup_memory_max_usage_in_bytes} - Maximum memory usage observed</li>
- *   <li>{@code cgroup_memory_memsw_usage_in_bytes} - Memory + swap usage</li>
- *   <li>{@code cgroup_memory_limit_in_bytes} - Memory limit</li>
- *   <li>{@code cgroup_memory_stat_cache}, {@code cgroup_memory_stat_rss}, etc. - Detailed memory stats</li>
+ *   <li>{@code system_cgroup_memory_usage_in_bytes} - Current memory usage</li>
+ *   <li>{@code system_cgroup_memory_max_usage_in_bytes} - Maximum memory usage observed</li>
+ *   <li>{@code system_cgroup_memory_memsw_usage_in_bytes} - Memory + swap usage</li>
+ *   <li>{@code system_cgroup_memory_limit_in_bytes} - Memory limit</li>
+ *   <li>{@code system_cgroup_memory_stat_cache}, {@code system_cgroup_memory_stat_rss}, etc. - Detailed memory stats</li>
  * </ul>
  * <h3>Example Usage</h3>
  * <pre>{@code
@@ -55,7 +56,7 @@ import static java.util.Collections.emptyList;
  * system.cgroup.dir=/sys/fs/cgroup
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see <a href="https://www.kernel.org/doc/Documentation/cgroup-v1/memory.txt">CGroup Memory Documentation</a>
  * @see JvmMemoryMetrics
  */
@@ -68,7 +69,7 @@ public class CGroupMemoryMetrics extends AbstractMeterBinder {
 
     private final Path memoryDirectoryPath;
 
-    private final Path memoryStaFilePath;
+    private final Path memoryStatFilePath;
 
     /**
      * Constructs a new {@code CGroupMemoryMetrics} instance with default CGroup directory.
@@ -79,7 +80,7 @@ public class CGroupMemoryMetrics extends AbstractMeterBinder {
      * <pre>{@code
      * // By default:
      * memoryDirectoryPath = /sys/fs/cgroup/memory
-     * memoryStaFilePath = /sys/fs/cgroup/memory/memory.stat
+     * memoryStatFilePath = /sys/fs/cgroup/memory/memory.stat
      *
      * // If customized in properties:
      * // system.cgroup.dir=/custom/cgroup
@@ -136,7 +137,7 @@ public class CGroupMemoryMetrics extends AbstractMeterBinder {
     public CGroupMemoryMetrics(Path cgroupDirectoryPath, Iterable<Tag> tags) {
         super(tags);
         this.memoryDirectoryPath = cgroupDirectoryPath.resolve("memory");
-        this.memoryStaFilePath = memoryDirectoryPath.resolve("memory.stat");
+        this.memoryStatFilePath = memoryDirectoryPath.resolve("memory.stat");
     }
 
     /**
@@ -229,7 +230,7 @@ public class CGroupMemoryMetrics extends AbstractMeterBinder {
      * </p>
      * <h3>Example Statistics Created</h3>
      * <pre>{@code
-     * system_cgroup_memory_stat_cache          : Pages underLRU list cached
+     * system_cgroup_memory_stat_cache          : Pages under LRU list cached
      * system_cgroup_memory_stat_rss            : Resident Set Size
      * system_cgroup_memory_stat_mapped_file    : Mapped file pages
      * system_cgroup_memory_stat_swap           : Swap usage
@@ -276,10 +277,10 @@ public class CGroupMemoryMetrics extends AbstractMeterBinder {
      * }
      * }</pre>
      *
-     * @return immutable map of memory statistic names to their string values
+     * @return map of memory statistic names to their string values
      */
     private Map<String, String> loadMemoryStatistics() {
-        String[] lines = readLines(memoryStaFilePath);
+        String[] lines = readLines(memoryStatFilePath);
         int size = lines.length;
         Map<String, String> memoryStatistics = newFixedLinkedHashMap(size);
         for (int i = 0; i < size; i++) {
@@ -334,7 +335,7 @@ public class CGroupMemoryMetrics extends AbstractMeterBinder {
      * // Result: custom_metric_bytes{common_tag="value"} 123456789
      * }</pre>
      *
-     * @param name      the metric name (without prefix)
+     * @param name      the metric name
      * @param supplier  function that provides the metric value
      * @param registry  the Micrometer meter registry to bind metric to
      */
@@ -387,7 +388,7 @@ public class CGroupMemoryMetrics extends AbstractMeterBinder {
      * @return the parsed long value from the file
      */
     private Long readFileAsLong(Path file) {
-        return parseLong(readFileContent(file));
+        return parseLong(readFileContent(file).trim());
     }
 
     /**

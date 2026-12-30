@@ -33,26 +33,26 @@ import static io.microsphere.collection.ListUtils.newArrayList;
 import static io.microsphere.collection.ListUtils.newLinkedList;
 import static io.microsphere.collection.MapUtils.newLinkedHashMap;
 import static io.microsphere.logging.LoggerFactory.getLogger;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.METRIC_FAMILIES;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.METRIC_FAMILIES_SIZE;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.buildMetricName;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.combineLabels;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.getContextMetricNodesMap;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.getMetricFamily;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.getMetricValue;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.METRIC_FAMILIES;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.METRIC_FAMILIES_SIZE;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.buildMetricName;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.combineLabels;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.getContextMetricNodesMap;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.getMetricFamily;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.getMetricValue;
 import static io.microsphere.util.StringUtils.EMPTY_STRING;
 import static io.prometheus.client.Collector.Type.valueOf;
 import static java.util.Collections.emptyList;
 
 /**
- * Prometheus {@link Collector} based on ALibaba Sentinel Metrics
+ * Prometheus {@link Collector} based on Alibaba Sentinel Metrics
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Collector
  * @see ClusterBuilderSlot
  * @see ClusterNode
  * @see MetricTimerListener
- * @see io.microsphere.metrics.micrometer.instrument.binder.sentinel.SentinelMetrics
+ * @see "io.microsphere.metrics.micrometer.instrument.binder.sentinel.SentinelMetrics"
  * @since 1.0.0
  */
 public class SentinelCollector extends Collector {

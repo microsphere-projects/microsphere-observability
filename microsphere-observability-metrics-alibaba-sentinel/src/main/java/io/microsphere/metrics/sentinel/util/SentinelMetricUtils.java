@@ -61,15 +61,15 @@ import static java.util.Collections.unmodifiableMap;
  * @see SentinelMetricsRepository
  * @since 1.0.0
  */
-public abstract class SentinelMetricUtitls implements Utils {
+public abstract class SentinelMetricUtils implements Utils {
 
-    private static final Logger logger = getLogger(SentinelMetricUtitls.class);
+    private static final Logger logger = getLogger(SentinelMetricUtils.class);
 
     private static final Map<String, BiFunction<String, MetricNode, String>> REQUIRED_LABEL_NAME_TO_VALUE_FUNCTION_MAP = of(
             RESOURCE_LABEL_NAME, (context, metricNode) -> metricNode.getResource(),
             CONTEXT_LABEL_NAME, (context, metricNode) -> context,
-            RESOURCE_TYPE_LABEL_NAME, (type, metricNode) -> getResourceTypeAsString(metricNode.getClassification()),
-            VERSION_LABEL_NAME, (version, metricNode) -> SENTINEL_VERSION
+            RESOURCE_TYPE_LABEL_NAME, (context, metricNode) -> getResourceTypeAsString(metricNode.getClassification()),
+            VERSION_LABEL_NAME, (context, metricNode) -> SENTINEL_VERSION
     );
 
     /**
@@ -81,13 +81,13 @@ public abstract class SentinelMetricUtitls implements Utils {
      * The {@link MetricFamily} list of Alibaba Sentinel Metrics
      */
     public static final List<MetricFamily> METRIC_FAMILIES = ofList(
-            builder().name(RT_METRIC_NAME).unit("millseconds").type(GAUGE).help("The Response Time (RT) of the Sentinel Resource").labelNames(REQUIRED_LABEL_NAMES).build(),
+            builder().name(RT_METRIC_NAME).unit("milliseconds").type(GAUGE).help("The Response Time (RT) of the Sentinel Resource").labelNames(REQUIRED_LABEL_NAMES).build(),
             builder().name(CONCURRENCY_METRIC_NAME).type(GAUGE).help("The Concurrency of the Sentinel Resource").labelNames(REQUIRED_LABEL_NAMES).build(),
             builder().name(SUCCESS_QPS_METRIC_NAME).type(GAUGE).help("The Success QPS of the Sentinel Resource").labelNames(REQUIRED_LABEL_NAMES).build(),
             builder().name(PASS_QPS_METRIC_NAME).type(GAUGE).help("The Pass QPS of the Sentinel Resource").labelNames(REQUIRED_LABEL_NAMES).build(),
             builder().name(OCCUPIED_PASS_QPS_METRIC_NAME).type(GAUGE).help("The Occupied Pass QPS of the Sentinel Resource").labelNames(REQUIRED_LABEL_NAMES).build(),
             builder().name(BLOCK_QPS_METRIC_NAME).type(GAUGE).help("The Block QPS of the Sentinel Resource").labelNames(REQUIRED_LABEL_NAMES).build(),
-            builder().name(EXCEPTION_QPS_METRIC_NAME).type(GAUGE).help("The Block QPS of the Sentinel Resource").labelNames(REQUIRED_LABEL_NAMES).build()
+            builder().name(EXCEPTION_QPS_METRIC_NAME).type(GAUGE).help("The Exception QPS of the Sentinel Resource").labelNames(REQUIRED_LABEL_NAMES).build()
     );
 
     /**
@@ -149,7 +149,7 @@ public abstract class SentinelMetricUtitls implements Utils {
      * Get the {@link Map} of {@link MetricNode} by time interval
      *
      * @param interval the time interval
-     * @return non-null read-only {@link Map}
+     * @return non-null {@link Map}
      */
     public static Map<String, List<MetricNode>> getContextMetricNodesMap(long interval) {
         SentinelMetricsRepository sentinelMetricsRepository = getSentinelMetricsRepository();
@@ -167,9 +167,10 @@ public abstract class SentinelMetricUtitls implements Utils {
     /**
      * Combine the {@link Map} of Alibaba Sentinel labels from {@link MetricNode}
      *
-     * @param context    the context
-     * @param metricNode the {@link MetricNode} instance
-     * @return non-null read-only {@link Map}
+     * @param context      the context
+     * @param metricNode   the {@link MetricNode} instance
+     * @param commonLabels the common labels
+     * @return non-null {@link Map}
      */
     public static Map<String, String> combineLabels(String context, MetricNode metricNode, Map<String, String> commonLabels) {
         Map<String, String> labels = newFixedLinkedHashMap(REQUIRED_LABEL_NAMES_SIZE + commonLabels.size());
@@ -201,7 +202,7 @@ public abstract class SentinelMetricUtitls implements Utils {
      * @param context    the context
      * @param metricNode the {@link MetricNode} instance
      * @return the label value
-     * @throws NullPointerException if the labelName can not be found in {@link #REQUIRED_LABEL_NAME_TO_VALUE_FUNCTION_MAP}
+     * @throws NullPointerException if the labelName cannot be found in {@link #REQUIRED_LABEL_NAME_TO_VALUE_FUNCTION_MAP}
      */
     public static String getRequiredLabelValue(String labelName, String context, MetricNode metricNode) {
         return REQUIRED_LABEL_NAME_TO_VALUE_FUNCTION_MAP.get(labelName).apply(context, metricNode);
@@ -221,6 +222,6 @@ public abstract class SentinelMetricUtitls implements Utils {
         return function.apply(metricNode).doubleValue();
     }
 
-    private SentinelMetricUtitls() {
+    private SentinelMetricUtils() {
     }
 }

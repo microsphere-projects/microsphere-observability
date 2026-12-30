@@ -42,11 +42,11 @@ import static io.microsphere.collection.MapUtils.newFixedLinkedHashMap;
 import static io.microsphere.collection.MapUtils.newLinkedHashMap;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.metrics.sentinel.constants.SentinelMetricsConstants.TIMESTAMP_LABEL_NAME;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.METRIC_FAMILIES_SIZE;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.combineLabels;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.getContextMetricNodesMap;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.getMetricFamily;
-import static io.microsphere.metrics.sentinel.util.SentinelMetricUtitls.getMetricValue;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.METRIC_FAMILIES_SIZE;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.combineLabels;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.getContextMetricNodesMap;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.getMetricFamily;
+import static io.microsphere.metrics.sentinel.util.SentinelMetricUtils.getMetricValue;
 import static io.microsphere.util.StringUtils.isNotBlank;
 import static io.prometheus.metrics.model.registry.MetricType.valueOf;
 import static io.prometheus.metrics.model.snapshots.MetricFamilyDescriptor.of;
@@ -54,11 +54,11 @@ import static io.prometheus.metrics.model.snapshots.PrometheusNaming.sanitizeMet
 import static java.lang.String.valueOf;
 
 /**
- * Prometheus {@link MultiCollector} based on ALibaba Sentinel Metrics
+ * Prometheus {@link MultiCollector} based on Alibaba Sentinel Metrics
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see MultiCollector
- * @see io.microsphere.metrics.micrometer.instrument.binder.sentinel.SentinelMetrics
+ * @see "io.microsphere.metrics.micrometer.instrument.binder.sentinel.SentinelMetrics"
  * @since 1.0.0
  */
 public class SentinelMultiCollector implements MultiCollector {

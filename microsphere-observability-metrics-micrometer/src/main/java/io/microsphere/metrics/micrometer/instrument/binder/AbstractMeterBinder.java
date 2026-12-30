@@ -13,7 +13,7 @@ import static java.util.Collections.emptyList;
 /**
  * Abstract {@link MeterBinder}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  */
 public abstract class AbstractMeterBinder implements MeterBinder {
 

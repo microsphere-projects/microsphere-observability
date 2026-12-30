@@ -39,7 +39,7 @@ public abstract class MicrometerUtils extends BaseUtils {
     /**
      * The property name of scheduled executor core size: "microsphere.metrics.micrometer.scheduled-executor.core-size"
      */
-    public static final String MICROETER_SCHEDULED_EXECUTOR_SIZE_PROPERTY_NAME = "microsphere.metrics.micrometer.scheduled-executor.core-size";
+    public static final String MICROMETER_SCHEDULED_EXECUTOR_SIZE_PROPERTY_NAME = "microsphere.metrics.micrometer.scheduled-executor.core-size";
 
     /**
      * The default property value of scheduled executor core size: "1"
@@ -55,11 +55,11 @@ public abstract class MicrometerUtils extends BaseUtils {
      * The scheduled executor core size of Micrometer
      */
     @ConfigurationProperty(
-            name = MICROETER_SCHEDULED_EXECUTOR_SIZE_PROPERTY_NAME,
+            name = MICROMETER_SCHEDULED_EXECUTOR_SIZE_PROPERTY_NAME,
             defaultValue = DEFAULT_SCHEDULED_EXECUTOR_SIZE_PROPERTY_VALUE,
             source = SYSTEM_PROPERTIES_SOURCE
     )
-    public static final int SCHEDULED_EXECUTOR_SIZE = getInteger(MICROETER_SCHEDULED_EXECUTOR_SIZE_PROPERTY_NAME, DEFAULT_SCHEDULED_EXECUTOR_SIZE);
+    public static final int SCHEDULED_EXECUTOR_SIZE = getInteger(MICROMETER_SCHEDULED_EXECUTOR_SIZE_PROPERTY_NAME, DEFAULT_SCHEDULED_EXECUTOR_SIZE);
 
     private static final ScheduledExecutorService scheduledExecutor = newScheduledThreadPool(SCHEDULED_EXECUTOR_SIZE, new NamedThreadFactory("Micrometer-Async-"));
 

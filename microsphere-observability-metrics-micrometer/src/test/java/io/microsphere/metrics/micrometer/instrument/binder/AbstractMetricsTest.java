@@ -55,6 +55,6 @@ public abstract class AbstractMetricsTest<T extends MeterBinder> {
     @BeforeEach
     protected void bindTo() {
         metrics.bindTo(registry);
-        logger.info("The Metrics[type:'{}'] bind to the registry[type:'{}']", metrics.getClass().getName(), registry.getClass().getName());
+        logger.info("The Metrics[type:'{}'] bound to the registry[type:'{}']", metrics.getClass().getName(), registry.getClass().getName());
     }
 }

@@ -42,22 +42,22 @@ public class ApplicationLoggingAutoConfiguration {
 
     @EventListener(ApplicationStartedEvent.class)
     public void onApplicationStartedEvent(ApplicationStartedEvent event) {
-        loggingApplicationEvent(event.getSpringApplication(), event.getArgs(), event.getApplicationContext(), null);
+        logApplicationEvent(event.getSpringApplication(), event.getArgs(), event.getApplicationContext(), null);
         registerLoggingUncaughtExceptionHandlerAsDefault();
     }
 
     @EventListener(ApplicationFailedEvent.class)
     public void onApplicationFailedEvent(ApplicationFailedEvent event) {
-        loggingApplicationEvent(event.getSpringApplication(), event.getArgs(), event.getApplicationContext(), event.getException());
+        logApplicationEvent(event.getSpringApplication(), event.getArgs(), event.getApplicationContext(), event.getException());
     }
 
-    private void loggingApplicationEvent(SpringApplication springApplication, String[] args,
-                                         ConfigurableApplicationContext context, Throwable exception) {
+    private void logApplicationEvent(SpringApplication springApplication, String[] args,
+                                     ConfigurableApplicationContext context, Throwable exception) {
         trace(logger -> {
             String status = exception == null ? "Success" : "Failure";
             Class<?> mainClass = springApplication.getMainApplicationClass();
             String options = arrayToDelimitedString(args, " ");
-            logger.trace("Spring Boot startup's status : {} , bootstrap: {} , args : {} , context : {}", status, mainClass, options, context, exception);
+            logger.trace("Spring Boot startup's status: {}, bootstrap: {}, args: {}, context: {}", status, mainClass, options, context, exception);
         });
     }
 
@@ -80,7 +80,7 @@ public class ApplicationLoggingAutoConfiguration {
             if (parent != null) {
                 parent.uncaughtException(t, e);
             }
-            error(logger -> logger.error("Thread[name : {}] uncaught exception : {}", t.getName(), e.getMessage(), e));
+            error(logger -> logger.error("Thread[name: {}] uncaught exception: {}", t.getName(), e.getMessage(), e));
         }
     }
 }

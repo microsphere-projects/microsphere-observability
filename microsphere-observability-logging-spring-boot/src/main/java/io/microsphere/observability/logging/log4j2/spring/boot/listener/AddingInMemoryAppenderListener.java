@@ -19,19 +19,18 @@ package io.microsphere.observability.logging.log4j2.spring.boot.listener;
 import io.microsphere.logging.log4j2.appender.InMemoryAppender;
 import io.microsphere.spring.boot.context.OnceApplicationPreparedEventListener;
 import org.springframework.boot.SpringApplication;
-import org.springframework.boot.context.event.ApplicationEnvironmentPreparedEvent;
 import org.springframework.boot.context.event.ApplicationStartingEvent;
 import org.springframework.context.ApplicationListener;
 
 import static io.microsphere.logging.log4j2.util.Log4j2Utils.addAppenderForAllLoggers;
 
 /**
- * The {@link SpringApplication} {@link ApplicationListener Listener} to adding {@link InMemoryAppender}
+ * The {@link SpringApplication} {@link ApplicationListener Listener} to add {@link InMemoryAppender}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see InMemoryAppender
  * @see OnceApplicationPreparedEventListener
- * @see ApplicationEnvironmentPreparedEvent
+ * @see ApplicationStartingEvent
  * @since 1.0.0
  */
 public class AddingInMemoryAppenderListener implements ApplicationListener<ApplicationStartingEvent> {

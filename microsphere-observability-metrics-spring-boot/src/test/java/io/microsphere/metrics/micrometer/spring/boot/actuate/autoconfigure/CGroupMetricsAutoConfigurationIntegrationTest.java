@@ -31,15 +31,15 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.NONE;
 
 /**
- * {@link CGGroupMetricsAutoConfiguration} Integration Test
+ * {@link CGroupMetricsAutoConfiguration} Integration Test
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see CGGroupMetricsAutoConfiguration
+ * @see CGroupMetricsAutoConfiguration
  * @since 1.0.0
  */
 @SpringBootTest(
         classes = {
-                CGGroupMetricsAutoConfigurationTest.class
+                CGroupMetricsAutoConfigurationTest.class
         },
         webEnvironment = NONE,
         properties = {
@@ -47,7 +47,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
         }
 )
 @EnableAutoConfiguration
-class CGGroupMetricsAutoConfigurationIntegrationTest {
+class CGroupMetricsAutoConfigurationIntegrationTest {
 
     @Autowired
     private MeterRegistry meterRegistry;

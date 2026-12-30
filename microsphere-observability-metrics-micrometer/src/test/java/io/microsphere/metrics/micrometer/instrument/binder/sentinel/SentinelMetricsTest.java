@@ -89,11 +89,11 @@ class SentinelMetricsTest {
     @Test
     void testOnEvent() {
         assertDoesNotThrow(this::init);
-        SentinelTemplate sntinelTemplate = new SentinelTemplate();
+        SentinelTemplate sentinelTemplate = new SentinelTemplate();
         this.sentinelMetrics.bindTo(this.registry);
         String resourceNamePrefix = "test-resource-";
         for (int i = 0; i < 100; i++) {
-            sntinelTemplate.execute(resourceNamePrefix + (i + 1), () -> {
+            sentinelTemplate.execute(resourceNamePrefix + (i + 1), () -> {
             });
         }
         assertEquals(700, this.registry.getMeters().size());

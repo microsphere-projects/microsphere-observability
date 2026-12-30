@@ -46,9 +46,10 @@ public interface SystemConstants {
 
     /**
      * The Property Name of CGroup Directory Path: "system.cgroup.dir"
+     * <p>
      * Please do not change the default value of this property, unless it's for testing purposes.
      *
-     * @see <a href="https://www.kernel.org/doc/Documentation/cgroup-v1/">https://www.kernel.org/doc/Documentation/cgroup-v1/</a>
+     * @see <a href="https://www.kernel.org/doc/Documentation/cgroup-v1/">CGroup v1 Documentation</a>
      */
     @ConfigurationProperty(
             defaultValue = DEFAULT_CGROUP_DIRECTORY_PATH_PROPERTY_VALUE,
@@ -68,6 +69,7 @@ public interface SystemConstants {
 
     /**
      * The Property Name of Network Stats File Path: "system.network.stats.file"
+     * <p>
      * Please do not change the default value of this property, unless it's for testing purposes.
      */
     @ConfigurationProperty(
@@ -77,12 +79,12 @@ public interface SystemConstants {
     String NETWORK_STATS_FILE_PATH_PROPERTY_NAME = NETWORK_PREFIX + "stats.file";
 
     /**
-     * The Default Property Value of metrics collection interval(unit : millisecond) : "60000"
+     * The Default Property Value of metrics collection interval (unit: millisecond): "60000"
      */
     String DEFAULT_METRICS_COLLECTION_INTERVAL_PROPERTY_VALUE = "60000";
 
     /**
-     * The Property Name of metrics collection interval(unit : millisecond) : "system.metrics.collection.interval"
+     * The Property Name of metrics collection interval (unit: millisecond): "system.metrics.collection.interval"
      */
     @ConfigurationProperty(
             type = long.class,
