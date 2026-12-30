@@ -22,8 +22,8 @@ package io.microsphere.metrics.commons;
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see <a href="https://prometheus.io/docs/concepts/metric_types/">Metric Types</a>
- * @see io.prometheus.metrics.model.registry.MetricType
- * @see io.prometheus.client.Collector.Type
+ * @see "io.prometheus.metrics.model.registry.MetricType"
+ * @see "io.prometheus.client.Collector.Type"
  * @since 1.0.0
  */
 public enum MetricType {

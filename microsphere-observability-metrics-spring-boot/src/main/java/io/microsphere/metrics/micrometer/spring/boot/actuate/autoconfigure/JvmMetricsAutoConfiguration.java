@@ -34,6 +34,7 @@ import org.springframework.scheduling.concurrent.ConcurrentTaskExecutor;
 import java.util.Map;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.function.Function;
 
@@ -56,9 +57,9 @@ import static java.util.concurrent.ForkJoinPool.commonPool;
  * @see org.springframework.boot.actuate.autoconfigure.metrics.MetricsAutoConfiguration
  * @see org.springframework.boot.actuate.autoconfigure.metrics.CompositeMeterRegistryAutoConfiguration
  * @see org.springframework.boot.actuate.autoconfigure.metrics.JvmMetricsAutoConfiguration
- * @see org.springframework.boot.micrometer.metrics.autoconfigure.MetricsAutoConfiguration
- * @see org.springframework.boot.micrometer.metrics.autoconfigure.CompositeMeterRegistryAutoConfiguration
- * @see org.springframework.boot.micrometer.metrics.autoconfigure.jvm.JvmMetricsAutoConfiguration
+ * @see "org.springframework.boot.micrometer.metrics.autoconfigure.MetricsAutoConfiguration"
+ * @see "org.springframework.boot.micrometer.metrics.autoconfigure.CompositeMeterRegistryAutoConfiguration"
+ * @see "org.springframework.boot.micrometer.metrics.autoconfigure.jvm.JvmMetricsAutoConfiguration"
  * @since 1.0.0
  */
 @Configuration(proxyBeanMethods = false)
@@ -233,7 +234,7 @@ public class JvmMetricsAutoConfiguration {
                                                     Function<T, Executor> executorConverter, MeterRegistry meterRegistry) {
         Map<String, T> beansMap = context.getBeansOfType(beanType);
         if (beansMap.isEmpty()) {
-            trace(logger -> logger.trace("No Bean can't be found in the ApplicationContext[id: '{}'] by type : '{}'",
+            trace(logger -> logger.trace("No bean can be found in the ApplicationContext[id: '{}'] by type: '{}'",
                     context.getId(), beanType.getName()));
             return;
         }
@@ -244,7 +245,7 @@ public class JvmMetricsAutoConfiguration {
             if (executor instanceof ExecutorService) {
                 registerExecutorServiceMetrics((ExecutorService) executor, beanName, meterRegistry);
             } else {
-                warn(logger -> logger.warn("Spring Bean[name: '{}', type: '{}'] associating Executor[type: '{}'] is not a instance of ExecutorService",
+                warn(logger -> logger.warn("Spring Bean[name: '{}', type: '{}'] associated Executor[type: '{}'] is not an instance of ExecutorService",
                         beanName, beanType.getName(), executor.getClass().getName()));
             }
         }

@@ -37,7 +37,7 @@ import static org.apache.logging.log4j.core.layout.PatternLayout.newBuilder;
 /**
  * Dynamic {@link Layout}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Layout
  * @since 1.0.0
  */

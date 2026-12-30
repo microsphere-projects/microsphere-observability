@@ -15,11 +15,11 @@ import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
- * The Spring Boot {@link Conditional} annotation for the "cgroup" Subsystem availability,
- * which is based on the existence of the CGroup Directory System Property :
- * "${cgroup.dir:file:///sys/fs/cgroup/}"
+ * The Spring Boot {@link Conditional} annotation for the "cgroup" subsystem availability,
+ * which is based on the existence of the CGroup Directory configuration property:
+ * "${system.cgroup.dir:file:///sys/fs/cgroup/}"
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 @Retention(RUNTIME)
@@ -29,7 +29,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 public @interface ConditionalOnCGroupAvailable {
 
     /**
-     * The Placeholder of CGroup Directory Location : "${cgroup.dir:file:///sys/fs/cgroup/}"
+     * The Placeholder of CGroup Directory Location: "${system.cgroup.dir:file:///sys/fs/cgroup/}"
      */
     String CGROUP_DIRECTORY_LOCATION_PLACEHOLDER = "${" + CGROUP_DIRECTORY_PATH_PROPERTY_NAME + ":file://" + DEFAULT_CGROUP_DIRECTORY_PATH_PROPERTY_VALUE + "}";
 }

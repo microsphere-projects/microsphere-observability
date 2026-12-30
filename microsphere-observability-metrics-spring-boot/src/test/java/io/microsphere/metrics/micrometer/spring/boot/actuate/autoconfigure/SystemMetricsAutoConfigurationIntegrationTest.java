@@ -26,6 +26,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import static io.microsphere.metrics.micrometer.instrument.binder.system.NetworkStatisticsMetrics.METRIC_PREFIX;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.NONE;
 
@@ -63,7 +64,7 @@ class SystemMetricsAutoConfigurationIntegrationTest {
                 .stream()
                 .map(Meter::getId)
                 .map(Meter.Id::getName)
-                .filter(name -> name.startsWith(NetworkStatisticsMetrics.METRIC_PREFIX))
+                .filter(name -> name.startsWith(METRIC_PREFIX))
                 .count());
 
         assertEquals(64, this.meterRegistry.getMeters()

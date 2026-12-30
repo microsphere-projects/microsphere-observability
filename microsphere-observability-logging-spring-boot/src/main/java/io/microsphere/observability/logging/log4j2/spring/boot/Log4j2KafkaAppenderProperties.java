@@ -31,7 +31,7 @@ import static org.apache.kafka.clients.CommonClientConfigs.BOOTSTRAP_SERVERS_CON
 /**
  * The {@link ConfigurationProperties @ConfigurationProperties} for Log4j2's {@link KafkaAppender}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ConfigurationProperties
  * @see KafkaAppender
  * @since 1.0.0
@@ -68,7 +68,7 @@ public class Log4j2KafkaAppenderProperties {
     private String layout;
 
     /**
-     * The pattern value of {@link PatternLayout}, the default value is "%ms"
+     * The pattern value of {@link PatternLayout}, the default value is "%m"
      */
     private String patternLayout = "%m";
 

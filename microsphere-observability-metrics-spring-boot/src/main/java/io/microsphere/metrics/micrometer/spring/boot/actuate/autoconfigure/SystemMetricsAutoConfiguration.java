@@ -54,7 +54,7 @@ import static io.microsphere.metrics.micrometer.spring.boot.actuate.condition.Co
  * </p>
  * <ul>
  *   <li>{@link NetworkStatisticsMetrics} - Network I/O statistics from /proc/net/dev</li>
- *   <li>{@link SystemMemoryMetrics} - JVM memory usage via OperatingSystemMXBean</li>
+ *   <li>{@link SystemMemoryMetrics} - System memory usage via OperatingSystemMXBean</li>
  * </ul>
  * <p>
  * These beans are automatically registered in the Spring context and bound to Micrometer's meter registry.
@@ -75,8 +75,8 @@ import static io.microsphere.metrics.micrometer.spring.boot.actuate.condition.Co
  * @see org.springframework.boot.actuate.autoconfigure.metrics.MetricsAutoConfiguration
  * @see org.springframework.boot.actuate.autoconfigure.metrics.CompositeMeterRegistryAutoConfiguration
  * @see org.springframework.boot.actuate.autoconfigure.metrics.SystemMetricsAutoConfiguration
- * @see org.springframework.boot.micrometer.metrics.autoconfigure.MetricsAutoConfiguration
- * @see org.springframework.boot.micrometer.metrics.autoconfigure.system.SystemMetricsAutoConfiguration
+ * @see "org.springframework.boot.micrometer.metrics.autoconfigure.MetricsAutoConfiguration"
+ * @see "org.springframework.boot.micrometer.metrics.autoconfigure.system.SystemMetricsAutoConfiguration"
  * @since 1.0.0
  */
 @Configuration(proxyBeanMethods = false)
@@ -151,10 +151,10 @@ public class SystemMetricsAutoConfiguration {
      * </p>
      * <h3>Example Metrics Registered</h3>
      * <pre>{@code
-     * system_network_receive_bytes       : Total bytes received by all network interfaces
-     * system_network_transmit_bytes      : Total bytes transmitted by all network interfaces
-     * system_network_receive_packets     : Total packets received
-     * system_network_transmit_packets    : Total packets transmitted
+     * system.network.receive.bytes       : Bytes received by a network interface
+     * system.network.transmit.bytes      : Bytes transmitted by a network interface
+     * system.network.receive.packets     : Packets received by a network interface
+     * system.network.transmit.packets    : Packets transmitted by a network interface
      * }</pre>
      * <h3>Example Configuration</h3>
      * <pre>{@code
@@ -184,17 +184,18 @@ public class SystemMetricsAutoConfiguration {
     }
 
     /**
-     * Creates a {@link SystemMemoryMetrics} bean for collecting JVM memory statistics.
+     * Creates a {@link SystemMemoryMetrics} bean for collecting system memory statistics.
      * <p>
      * This bean is conditionally created only if the OperatingSystemMXBean is available on the platform.
-     * It exposes metrics for heap and non-heap memory usage.
+     * It exposes metrics for physical memory and swap space usage.
      * </p>
      * <h3>Example Metrics Registered</h3>
      * <pre>{@code
-     * system_memory_heap_used          : Current heap memory used
-     * system_memory_heap_committed     : Heap memory committed
-     * system_memory_heap_max           : Maximum heap memory
-     * system_memory_non_heap_used      : Current non-heap memory used
+     * system.memory.swap.space.total     : Total swap space size
+     * system.memory.swap.space.free      : Free swap space size
+     * system.memory.committed.virtual    : Committed virtual memory size
+     * system.memory.physical.total       : Total physical memory size
+     * system.memory.physical.free        : Free physical memory size
      * }</pre>
      * <h3>Example Configuration</h3>
      * <pre>{@code

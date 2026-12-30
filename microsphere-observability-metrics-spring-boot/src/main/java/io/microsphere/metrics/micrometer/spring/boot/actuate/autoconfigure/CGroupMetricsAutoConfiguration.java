@@ -37,7 +37,7 @@ import java.io.IOException;
 import static io.microsphere.annotation.ConfigurationProperty.APPLICATION_SOURCE;
 import static io.microsphere.constants.PropertyConstants.ENABLED_PROPERTY_NAME;
 import static io.microsphere.constants.SymbolConstants.DOT;
-import static io.microsphere.metrics.micrometer.spring.boot.actuate.autoconfigure.CGGroupMetricsAutoConfiguration.CGROUP_METRICS_ENABLED_PROPERTY_NAME;
+import static io.microsphere.metrics.micrometer.spring.boot.actuate.autoconfigure.CGroupMetricsAutoConfiguration.CGROUP_METRICS_ENABLED_PROPERTY_NAME;
 import static io.microsphere.metrics.micrometer.spring.boot.actuate.condition.ConditionalOnCGroupAvailable.CGROUP_DIRECTORY_LOCATION_PLACEHOLDER;
 import static io.microsphere.metrics.micrometer.spring.boot.actuate.condition.ConditionalOnMicrometerEnabled.PREFIX;
 
@@ -49,8 +49,8 @@ import static io.microsphere.metrics.micrometer.spring.boot.actuate.condition.Co
  * @see CGroupMemoryMetrics
  * @see org.springframework.boot.actuate.autoconfigure.metrics.MetricsAutoConfiguration
  * @see org.springframework.boot.actuate.autoconfigure.metrics.CompositeMeterRegistryAutoConfiguration
- * @see org.springframework.boot.micrometer.metrics.autoconfigure.MetricsAutoConfiguration
- * @see org.springframework.boot.micrometer.metrics.autoconfigure.CompositeMeterRegistryAutoConfiguration
+ * @see "org.springframework.boot.micrometer.metrics.autoconfigure.MetricsAutoConfiguration"
+ * @see "org.springframework.boot.micrometer.metrics.autoconfigure.CompositeMeterRegistryAutoConfiguration"
  * @since 1.0.0
  */
 @Configuration(proxyBeanMethods = false)
@@ -68,7 +68,7 @@ import static io.microsphere.metrics.micrometer.spring.boot.actuate.condition.Co
         "org.springframework.boot.micrometer.metrics.autoconfigure.MetricsAutoConfiguration",
         "org.springframework.boot.micrometer.metrics.autoconfigure.CompositeMeterRegistryAutoConfiguration"
 })
-public class CGGroupMetricsAutoConfiguration {
+public class CGroupMetricsAutoConfiguration {
 
     /**
      * The Property Name of enabling CGroup metrics : "microsphere.metrics.micrometer.cgroup.enabled".

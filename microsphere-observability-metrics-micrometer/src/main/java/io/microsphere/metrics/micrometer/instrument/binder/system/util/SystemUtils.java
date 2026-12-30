@@ -71,9 +71,9 @@ public abstract class SystemUtils {
     }
 
     /**
-     * Get the Metrics Collection Interval(unit : millisecond)
+     * Get the Metrics Collection Interval (unit: millisecond)
      *
-     * @return the Metrics Collection Interval(unit : millisecond)
+     * @return the Metrics Collection Interval (unit: millisecond)
      */
     public static long getMetricsCollectionInterval() {
         return parseLong(getProperty(METRICS_COLLECTION_INTERVAL_PROPERTY_NAME, DEFAULT_METRICS_COLLECTION_INTERVAL_PROPERTY_VALUE));
@@ -83,14 +83,14 @@ public abstract class SystemUtils {
      * Read the lines of file
      *
      * @param filePath the specified file path
-     * @return the String array of lines , if the file can't be read , return empty String array {@link StringUtils#EMPTY_STRING_ARRAY}
+     * @return the String array of lines; if the file can't be read, returns an empty String array {@link StringUtils#EMPTY_STRING_ARRAY}
      */
     @Nonnull
     public static String[] readLines(Path filePath) {
         try (InputStream inputStream = newInputStream(filePath)) {
             return IOUtils.readLines(inputStream);
         } catch (IOException e) {
-            logger.error("The file[path : '{}'] can't be read", filePath, e);
+            logger.error("The file[path: '{}'] can't be read", filePath, e);
         }
         return EMPTY_STRING_ARRAY;
     }

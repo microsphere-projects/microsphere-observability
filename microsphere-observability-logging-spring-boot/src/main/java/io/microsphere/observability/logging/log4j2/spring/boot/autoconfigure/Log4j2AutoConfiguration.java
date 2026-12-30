@@ -27,7 +27,6 @@ import org.apache.logging.log4j.core.LoggerContext;
 import org.apache.logging.log4j.core.appender.mom.kafka.KafkaAppender;
 import org.apache.logging.log4j.core.appender.mom.kafka.KafkaAppender.Builder;
 import org.apache.logging.log4j.core.config.Property;
-import org.apache.logging.log4j.core.layout.PatternLayout;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration;
@@ -50,12 +49,13 @@ import static io.microsphere.logging.log4j2.util.Log4j2Utils.getLoggerContext;
 import static io.microsphere.observability.logging.log4j2.spring.boot.Log4j2KafkaAppenderProperties.PREFIX;
 import static io.microsphere.spring.beans.BeanUtils.getBeanIfAvailable;
 import static org.apache.logging.log4j.core.config.Property.createProperty;
+import static org.apache.logging.log4j.core.layout.PatternLayout.newBuilder;
 import static org.springframework.util.StringUtils.hasText;
 
 /**
  * Log4j2 Auto-Configuration
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Log4J2LoggingSystem
  * @see LoggingApplicationListener
  * @see KafkaAppender
@@ -139,7 +139,7 @@ public class Log4j2AutoConfiguration {
                 // Second, try to use the pattern
                 String patternLayout = this.kafkaAppenderProperties.getPatternLayout();
                 if (hasText(patternLayout)) {
-                    layout = PatternLayout.newBuilder().withPattern(patternLayout).build();
+                    layout = newBuilder().withPattern(patternLayout).build();
                 }
             }
 

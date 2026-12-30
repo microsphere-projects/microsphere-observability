@@ -34,9 +34,10 @@ import static java.lang.management.ManagementFactory.getPlatformMXBean;
 import static java.util.Collections.emptyList;
 
 /**
- * System Memory Metrics based on JMX
+ * System Memory Metrics based on {@link OperatingSystemMXBean}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
+ * @see OperatingSystemMXBean
  * @since 1.0.0
  */
 public class SystemMemoryMetrics extends AbstractMeterBinder {

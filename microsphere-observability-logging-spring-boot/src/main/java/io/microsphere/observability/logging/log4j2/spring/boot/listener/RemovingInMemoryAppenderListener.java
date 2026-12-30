@@ -19,7 +19,6 @@ package io.microsphere.observability.logging.log4j2.spring.boot.listener;
 import io.microsphere.logging.log4j2.appender.InMemoryAppender;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.boot.context.event.ApplicationStartedEvent;
 import org.springframework.context.ApplicationListener;
 
 import static io.microsphere.logging.log4j2.appender.InMemoryAppender.findInMemoryAppender;
@@ -28,10 +27,10 @@ import static io.microsphere.logging.log4j2.util.Log4j2Utils.removeAppenderForAl
 /**
  * The {@link SpringApplication} {@link ApplicationListener Listener} for removing {@link InMemoryAppender}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see InMemoryAppender
  * @see ApplicationListener
- * @see ApplicationStartedEvent
+ * @see ApplicationReadyEvent
  * @since 1.0.0
  */
 public class RemovingInMemoryAppenderListener implements ApplicationListener<ApplicationReadyEvent> {
